@@ -1,0 +1,6 @@
+Projeto_Cadastro/
+
+     app.py
+     templates/
+          cadastro.html
+          usuarios.html

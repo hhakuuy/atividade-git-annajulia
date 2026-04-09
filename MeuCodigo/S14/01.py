@@ -1,0 +1,6 @@
+a = float(input('Digite A:'))
+b = float(input('Digite B:'))
+print('Soma:',a + b)
+print('Subtração:',a - b)
+print('Multiplicação:',a * b)
+print('Divisão:',a / b)

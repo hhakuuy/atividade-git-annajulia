@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+        <meta charset="UTF-8">
+        <title>Usuários cadastrados</title>
+</head>
+<body>
+        <h2>Usuários cadastrados</h2>
+        {% if usuarios %}
+            <ul>
+            {% for usuario in usuarios %}
+                    <li>{{ usuario.nome }} - {{ usuario.email }}</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>Nenhum usuário cadastrado ainda.</p>
+        {% endif %}
+        <a href-="{{ url_for('cadastro') }}">Voltar para cadastro</a>
+</body>
+</html>
+
+
+python -m venv venv
+
+# Ativar o ambiente virtual no Windows
+venv/Scripts/activate
+
+# Instalar o Flask
+pip install flask

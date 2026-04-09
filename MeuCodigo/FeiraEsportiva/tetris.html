@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>tetris</title>
+  <style>
+    body {
+      background-image: url("catmilk.jpg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      color: rgb(77, 74, 114);
+      text-align: center;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+    table {
+      border: 2px solid rgb(55, 40, 156);
+      border-collapse: collapse;
+      margin: auto;
+    }
+    td {
+      width: 20px;
+      height: 20px;
+      border: 1px solid rgb(131, 164, 255);
+    }
+  </style>
+</head>
+<body>
+  <h1>FLAB</h1>
+  <table id="t"></table>
+
+  <script>
+    const w = 10, h = 20;
+    const colors = ['#2E2E2E', 'purple', 'yellow', 'green', 'blue', 'red', 'orange'];
+    const table = document.getElementById("t");
+    const grid = Array.from({ length: h }, () => Array(w).fill(0));
+
+    const pieces = [
+      [[1, 1], [1, 1]],
+      [[0, 2, 0], [0, 2, 0], [0, 2, 0]],
+      [[0, 0, 3], [3, 3, 3], [0, 0, 0]],
+      [[4, 4, 0], [0, 4, 4], [0, 0, 0]],
+      [[0, 5, 0], [5, 5, 5], [0, 0, 0]],
+      [[6, 0, 0], [6, 6, 6], [0, 0, 0]],
+      [[0, 0, 7], [7, 7, 7], [0, 0, 0]],
+    ];
+
+    function rotatePiece(p) {
+      return p[0].map((_, i) => p.map(row => row[i])).reverse();
+    }
+
+    function createBoard() {
+      for (let i = 0; i < h; i++) {
+        const row = table.insertRow();
+        for (let j = 0; j < w; j++) {
+          const cell = row.insertCell();
+          cell.style.background = colors[grid[i][j]];
+        }
+      }
+    }
+
+    function draw() {
+      for (let i = 0; i < h; i++) {
+        for (let j = 0; j < w; j++) {
+          table.rows[i].cells[j].style.background = colors[grid[i][j]];
+        }
+      }
+    }
+
+    function drawPiece(piece, y, x) {
+      for (let i = 0; i < piece.length; i++) {
+        for (let j = 0; j < piece[i].length; j++) {
+          if (piece[i][j] && y + i >= 0) {
+            table.rows[y + i].cells[x + j].style.background = colors[piece[i][j]];
+          }
+        }
+      }
+    }
+
+    let piece = pieces[Math.floor(Math.random() * pieces.length)];
+    let px = 3, py = 0;
+
+    function canMove(p, y, x) {
+      for (let i = 0; i < p.length; i++) {
+        for (let j = 0; j < p[i].length; j++) {
+          if (p[i][j]) {
+            if (y + i >= h || x + j < 0 || x + j >= w || grid[y + i][x + j]) {
+              return false;
+            }
+          }
+        }
+      }
+      return true;
+    }
+
+    function placePiece(p, y, x) {
+      for (let i = 0; i < p.length; i++) {
+        for (let j = 0; j < p[i].length; j++) {
+          if (p[i][j]) {
+            grid[y + i][x + j] = p[i][j];
+          }
+        }
+      }
+    }
+
+    function drop() {
+      if (canMove(piece, py + 1, px)) {
+        py++;
+      } else {
+        placePiece(piece, py, px);
+        clearLines();
+        piece = pieces[Math.floor(Math.random() * pieces.length)];
+        px = 3; py = 0;
+        if (!canMove(piece, py, px)) {
+          alert("Game Over!");
+          location.reload();
+        }
+      }
+      draw();
+      drawPiece(piece, py, px);
+    }
+
+    function clearLines() {
+      for (let i = h - 1; i >= 0; i--) {
+        if (grid[i].every(cell => cell !== 0)) {
+          grid.splice(i, 1);
+          grid.unshift(Array(w).fill(0));
+          i++;
+        }
+      }
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft" && canMove(piece, py, px - 1)) px--;
+      if (e.key === "ArrowRight" && canMove(piece, py, px + 1)) px++;
+      if (e.key === "ArrowDown") drop();
+      if (e.key === "ArrowUp") {
+        const rotated = rotatePiece(piece);
+        if (canMove(rotated, py, px)) piece = rotated;
+      }
+      draw();
+      drawPiece(piece, py, px);
+    });
+
+    createBoard();
+    draw();
+    drawPiece(piece, py, px);
+    setInterval(drop, 500);
+  </script>
+</body>
+</html>

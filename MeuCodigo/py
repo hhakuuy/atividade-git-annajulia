@@ -1,0 +1,11 @@
+numeros =  [1, 2, 3, 4, 'cinco']
+numeros_filtrados = [num for num in numeros if isinstance(num, (int, float))]
+soma = sum(numeros_filtrados)
+qualidade = len(numeros_filtrados)
+
+if qualidade > 0:
+    media = soma / qualidade 
+else:
+    media = None
+
+print(media)
