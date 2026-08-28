@@ -1,0 +1,13 @@
+ATIVIDADE PRÁTICA DE GIT
+Aluno: Anna Júlia Bubu
+
+Comandos praticados
+
+git clone
+git status
+git branch
+git checkout
+git restore
+git add
+git commit
+git push
